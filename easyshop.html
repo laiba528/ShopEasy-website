@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css"
+  rel="stylesheet"
+/>
+    <title>ShopEase</title>
+    <style>
+        /* Offline Fallback Styles */
+        body {
+             font-family: Arial, sans-serif;
+              margin: 0; background-color: #f8f9fa;
+             }
+        .navbar { 
+            display: flex;
+             justify-content: space-between; 
+             align-items: center;
+              padding: 20px 50px; bg-color: #fff;
+               border-bottom: 1px solid #ddd;
+             }
+        .logo {
+             font-size: 24px; 
+             font-weight: bold;
+              color:#4f46e5;
+             }
+        .nav-links a { 
+            margin: 0 15px; 
+            text-decoration: none;
+             color: #666; 
+             font-weight: bold; 
+            }
+            .nav icons i {
+                 margin: 0 12px;
+            gap: 10px;
+                 }
+        
+        .container { 
+            max-width: 1200px;
+             margin: 50px auto; 
+             padding: 0 20px;
+              text-align: center;
+             }
+        .heading { 
+            font-size: 36px; 
+            color: #4f46e5;
+
+            margin-bottom: 10px; 
+        }
+        .subheading {
+             color: #777;
+              margin-bottom: 40px;
+             }
+             .gird-row{
+        display: grid;
+        grid-template-columns: repeat(4,1fr);
+        gap: 70px;
+    }
+    .gird-col{
+        background-color: white;
+        color: black;
+        padding: 20px;
+        height: 155px;
+        width: 155px;
+        border-radius: 20px;
+    }
+    .card-img-top{
+        height: 70px;
+        width: 70px;
+        border-radius: 40px;
+        border-color: aqua;
+        border-width: 2px;
+        margin-left: 50px;
+    }
+    /*
+    :hover.card-img-top{
+        transform: scale(1.2);
+        transition: all 0.5s ease-in-out;
+
+    }
+        */
+    :hover .gird-col{
+        background-color: #577272;
+        color: white;
+        padding: 20px;
+        transform: scale(1.1);
+        transition: all 0.5s ease-in-out;
+    }
+        
+        /* 1 Row and 4 Columns Layout */
+        .products-grid { 
+            display: flex; 
+            gap: 20px;
+             justify-content: center;
+              flex-wrap: wrap;
+             }
+        .product-card {
+             background: white;
+              border: 1px solid #eee;
+               border-radius: 15px;
+                width: 250px;
+                 padding: 20px;
+                  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+                   text-align: left; 
+                }
+        
+        .img-placeholder {
+             height: 180px;
+              background-color: #ddd;
+               border-radius: 10px;
+                display: flex;
+                 align-items: center; 
+                 justify-content: center;
+                  font-weight: bold;
+                   color: #555; 
+                   margin-bottom: 15px;
+                 }
+        .btn-cart {
+             width: 100%;
+              background: #007bff; 
+              color: white;
+               border: none;
+                padding: 12px; 
+                border-radius: 8px; 
+                font-weight: bold;
+                 cursor: pointer;
+                 }
+        .price-section { 
+            display: flex;
+             justify-content: space-between;
+              margin: 15px 0; font-size: 18px;
+             }
+    /* Purani .products-grid aur .product-card ko is se badal dein */
+.products-grid { 
+    display: flex; 
+    gap: 15px; 
+    justify-content: center; 
+    align-items: stretch;
+    max-width: 100%;
+    margin: 0 auto;
+}
+
+.product-card { 
+    background: white; 
+    border: 1px solid #eee; 
+    border-radius: 15px; 
+    flex: 1; /* Yeh line charo cards ko barabar jagah degi */
+    min-width: 200px; /* Cards ko bohot chota hone se bachayega */
+    max-width: 260px;
+    padding: 20px; 
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05); 
+    text-align: left; 
+}
+  div.product-card:hover {
+    transform: scale(1.05);
+    transition: all 0.3s ease-in-out;
+}
+       button:hover {
+    background-color: #0056b3;
+    transition: background-color 0.3s ease-in-out;
+}
+btn-view-all:hover {
+    background-color: #0056b3;
+    transition: background-color 0.3s ease-in-out;
+}
+.category-section {
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            color: #222;
+        }
+
+        .section-subtitle {
+            font-size: 1.2em;
+            margin-bottom: 30px;
+            color: #666;
+        }
+
+        .grid-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .category-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .category-card img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+
+        .category-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .category-card:hover .overlay {
+            opacity: 1;
+        }
+
+        .shop-btn {
+            margin-top: 15px;
+            padding: 10px 20px;
+            background-color: #ff6f61;
+            border: none;
+            color: #fff;
+            font-size: 1em;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .shop-btn:hover {
+            background-color: #ff3b2e;
+        }
+        .category-section {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 60px 24px;
+        }
+
+        .section-title {
+            font-size: 36px;
+            font-weight: 800;
+            text-align: center;
+            color: #4f46e5;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #6b7280;
+            font-size: 18px;
+            margin-bottom: 48px;
+        }
+
+        /* Fixed Row Wrapper - Forces 4 Columns in 1 Row */
+        .grid-row {
+            display: flex;
+            gap: 24px;
+            justify-content: space-between;
+        }
+
+        /* Individual Card Setup */
+        .category-card {
+            flex: 1;
+            position: relative;
+            height: 320px;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            background-color: #f3f4f6;
+            cursor: pointer;
+        }
+
+        /* Image Setup & Zoom Transition */
+        .category-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        /* Background Dark Overlay for text visibility */
+        .overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.2) 60%, rgba(0, 0, 0, 0) 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end; /* Pushes content to the absolute bottom */
+            padding: 32px;
+            box-sizing: border-box;
+            z-index: 2;
+        }
+
+        .overlay h3 {
+            color: #ffffff;
+            font-size: 24px;
+            font-weight: 700;
+            margin: 0 0 4px 0;
+        }
+
+        .overlay p {
+            color: #e5e7eb;
+            font-size: 14px;
+            margin: 0 0 20px 0;
+        }
+
+        /* Button Fixed Styling */
+        .shop-btn {
+            background-color: #ffffff;
+            color: #2563eb;
+            font-weight: 600;
+            font-size: 14px;
+            padding: 12px 28px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            width: max-content;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            /* Smooth transitions for Hover */
+            transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        /* --- HOVER EFFECTS --- */
+        /* 1. Image Zooms In */
+        .category-card:hover img {
+            transform: scale(1.08);
+        }
+
+        /* 2. Button Slides up and gains deep shadow */
+        .category-card:hover .shop-btn {
+            background-color: #f8fafc;
+            transform: translateY(-4px) scale(1.03); /* Moves up smoothly */
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+        }
+        /* Main Purple Banner Container */
+        .sale-banner {
+            background: linear-gradient(135deg, #7c3aed, #4f46e5);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+            font-family: sans-serif;
+            user-select: none;
+        }
+        .sale-title { font-size: 40px; font-weight: bold; margin-bottom: 10px; }
+        .sale-sub { font-size: 18px; opacity: 0.9; margin-bottom: 30px; }
+
+        /* Strict 1 Row Flex Wrapper */
+        .timer-row {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 35px;
+        }
+
+        /* Box Styling */
+        .timer-box {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 15px;
+            border-radius: 12px;
+            width: 75px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .timer-num { font-size: 32px; font-weight: bold; display: block; }
+        .timer-lbl { font-size: 12px; opacity: 0.8; margin-top: 4px; display: block; }
+
+        /* Button Styling & Smooth Hover Effects */
+        .sale-btn {
+            background: white;
+            color: #4f46e5;
+            font-weight: bold;
+            padding: 14px 32px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 16px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease-in-out;
+        }
+
+        /* Hover Activation Rule */
+        .sale-btn:hover {
+            background-color: #f3f4f6;
+            transform: translateY(-3px); /* Button smoothly lifts up */
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2);
+        }
+        .sale-btn:active {
+            transform: translateY(-1px);
+        }
+        .section-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 24px;
+        }
+
+        .main-title {
+            font-size: 42px;
+            font-weight: 800;
+            text-align: center;
+            color: #4f46e5; /* Exact Brand Purple Color */
+            margin-bottom: 6px;
+            letter-spacing: -0.5px;
+        }
+
+        .sub-title {
+            text-align: center;
+            color: #6b7280;
+            font-size: 18px;
+            margin-bottom: 60px;
+        }
+
+        /* --- Testimonials Section (Strict 1 Row, 3 Columns) --- */
+        .columns-row {
+            display: flex;
+            gap: 30px;
+            justify-content: space-between;
+        }
+
+        .review-card {
+            flex: 1;
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 32px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+            border: 1px solid #f3f4f6;
+            box-sizing: border-box;
+            /* Smooth transition for card hover */
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        /* Profile Image Setup with Hover Wrapper */
+        .img-wrapper {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            overflow: hidden;
+            background-color: #e5e7eb;
+        }
+
+        .profile-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            /* Smooth transition for image zoom */
+            transition: transform 0.4s ease;
+        }
+
+        .profile-info h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: #111827;
+            margin: 0 0 4px 0;
+        }
+
+        .stars {
+            color: #fbbf24;
+            font-size: 16px;
+        }
+
+        .review-text {
+            color: #4b5563;
+            font-size: 16px;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        /* --- HOVER EFFECTS (Testimonials) --- */
+        /* 1. Pure Card Pop-up on Hover */
+        .review-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 35px -5px rgba(79, 70, 229, 0.1);
+            border-color: #e0e7ff;
+        }
+
+        /* 2. Specific Profile Image Zoom on Card Hover */
+        .review-card:hover .profile-img {
+            transform: scale(1.15);
+        }
+
+
+        /* --- Newsletter Section --- */
+        .newsletter-section {
+            background-color: #ffffff;
+            border-top: 1px solid #f3f4f6;
+            padding: 90px 24px;
+            text-align: center;
+        }
+
+        .form-container {
+            display: flex;
+            max-width: 600px;
+            margin: 0 auto;
+            gap: 12px;
+            justify-content: center;
+        }
+
+        .email-input {
+            flex: 1;
+            padding: 16px 24px;
+            border-radius: 16px;
+            border: 1px solid #d1d5db;
+            font-size: 16px;
+            outline: none;
+            box-sizing: border-box;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .email-input:focus {
+            border-color: #4f46e5;
+            box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+        }
+
+        .subscribe-btn {
+            background-color: #4f46e5;
+            color: white;
+            font-weight: 700;
+            font-size: 16px;
+            padding: 16px 36px;
+            border: none;
+            border-radius: 16px;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(79, 70, 229, 0.15);
+            transition: all 0.3s ease;
+        }
+
+        /* --- Button Hover Style --- */
+        .subscribe-btn:hover {
+            background-color: #4338ca;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 15px rgba(79, 70, 229, 0.3);
+        }
+
+        .subscribe-btn:active {
+            transform: translateY(0);
+        }
+         /* --- Footer Main Container --- */
+        .footer-section {
+            background-color: #0b1528; /* Exact Dark Blue/Black Background */
+            color: #9ca3af;
+            padding: 80px 24px 30px 24px;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            gap: 40px;
+        }
+
+        /* --- Footer Column Links Styling --- */
+        .footer-col {
+            flex: 1;
+        }
+
+        /* Brand Logo Column Specifics */
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #ffffff;
+            font-size: 26px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        .brand-logo span {
+            color: #3b82f6;
+        }
+        .brand-desc {
+            font-size: 15px;
+            line-height: 1.6;
+            margin-bottom: 25px;
+            color: #9ca3af;
+        }
+
+        /* Social Media Icons Styling & Real Web Redirects */
+        .social-links {
+            display: flex;
+            gap: 12px;
+        }
+        .social-icon {
+            width: 36px;
+            height: 36px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        /* Social Icons Interactive Hover Rules */
+        .social-icon:hover {
+            background-color: #4f46e5; /* Interactive Brand Purple */
+            transform: translateY(-4px) scale(1.05);
+            box-shadow: 0 8px 15px rgba(79, 70, 229, 0.4);
+        }
+
+        /* Headers for Columns */
+        .col-title {
+            color: #ffffff;
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 24px;
+        }
+
+        .links-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .links-list li {
+            margin-bottom: 14px;
+        }
+        
+        /* FIRST TWO COLUMNS TEXT TRANSITION SYSTEM */
+        .links-list a {
+            color: #9ca3af;
+            text-decoration: none;
+            font-size: 15px;
+            display: inline-block;
+            /* Smooth sliding and color shift transition triggers */
+            transition: color 0.3s ease, transform 0.3s ease, padding-left 0.3s ease;
+        }
+
+        /* Text Link Hover Animation */
+        .links-list a:hover {
+            color: #ffffff; /* Crisp white highlight */
+            padding-left: 6px; /* Smoothly slides right */
+            transform: scale(1.02);
+        }
+
+        /* Contact Column Content Styling (Static) */
+        .contact-item {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            margin-bottom: 16px;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+        .contact-icon {
+            color: #9ca3af;
+            font-size: 16px;
+            margin-top: 2px;
+        }
+
+        /* --- Copyright Bottom Section --- */
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 60px auto 0 auto;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding-top: 30px;
+            text-align: center;
+            font-size: 14px;
+            color: #6b7280;
+        }
+    
+    </style>
+</head>
+<body>
+
+    <!-- Header Section -->
+    <div class="navbar">
+        <div class="logo">ShopEase
+            <span>⬢</span>
+           
+        </div>
+        <div class="nav-links">
+            <a href="#">Home</a>
+            <a href="#">Products</a>
+            <a href="#">About</a>
+            <a href="#">Contact</a>
+        </div>
+        <div class="nav-icons">
+            <i class="ri-user-3-line"></i>
+    <i class="ri-shopping-cart-line"></i>
+    <i class="ri-search-line"></i>
+        </div>
+    </div>
+    <section style="position: relative; height: 100vh; width: 100%;background: url(https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1950&q=80); display: flex; flex-direction: column; align-items: center;
+    justify-content: center; text-align: center;color: white; font-family: sans-serif;">
+    <div style="position: absolute; top: 0; left: 0;width: 100%;height: 100%; background-color: rgba(30,58,138,0.7); z-index: 1;"></div>
+<div style="position: relative;z-index: 2;">
+    <h1 style="font-size: 50px;margin-bottom: 10px;">Welcome to ShopEase</h1>
+    <p style="font-size: 20px; margin-bottom: 30px;">Discover Amazing Products at Unbeatable Prices </p>
+    <div style="display: flex; gap: 20px; justify-content: center;">
+        <button class="butt" style="padding: 12px 30px; border-radius: 25px; border: none;background-color: white; color: #1e3a8a; font-weight: bold; cursor: pointer;">
+            shop now
+        </button>
+        <button   style="padding: 12px 30px; border-radius: 25px; border: none;background-color: white; color: #1e3a8a; font-weight: bold; cursor: pointer;">
+            Explore More
+        </button>
+    </div>
+    </section>
+     <section>
+            <h1 style="text-align: center; margin-top: 20px; color: rgb(79, 70, 229);
+">Why Choose Us?</h1>
+        <div class="gird-row">
+          <div class="gird-col">
+            <img  src="data:image/png;base64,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" class="card-img-top" alt="...">
+            <h3>Free Shipping</h3> 
+<p class="card-text">
+On orders over $50.</p>
+          </div> 
+           <div class="gird-col">
+            <img src="data:image/png;base64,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" class="card-img-top h-60 w-30" alt="...">
+  
+    <h3>Easy Returns</h3> 
+    <p class="card-text">
+30-day return policy</p>
+</div>
+           <div class="gird-col">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT0s8lCtfIOMsH_DN-_ZCgOg7uOlMEyOV1s9A&s" class="card-img-top" alt="...">
+  
+    <h3>Secure Payment</h3> 
+    <p class="card-text">100% secure transactions
+</p>
+           </div> 
+             <div class="gird-col">
+    <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAOEAAADhCAMAAAAJbSJIAAAAkFBMVEX///8AAADz8/Px8fH8/Pz4+Pj19fUEBATo6Oju7u5VVVXr6+t6enqenp7h4eHDw8PX19dra2vNzc3c3NxaWloxMTGSkpJhYWFISEhRUVGIiIgkJCRBQUEfHx+jo6NmZmaurq69vb19fX2fn585OTlzc3MpKSkVFRU+Pj6WlpYREREhISGNjY2/v7+EhIS0tLS6P+JlAAANaUlEQVR4nO1djXaiPBAlMET8R9Rqrdaf1Vrdtr7/221mkkBQFFtB7J7c852vCjHkZiYzk0nIOo6FhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFxUPAdRyoug3loj7tVt2EsjFhw2XVbSgV0GSMvSz+a03tCYps+1p1M0pEyCR2btUtKQ1jRZFN6lU3pSR0WYxVR4zM/25MgvOSUGS9TtXtKQOvrGZwHIXO/xcFsDSeo6obVDD4YWjyQ3n+V4FO1FOs0pjx/0RR0+LTUqyxff/3D0VBwH/NoEcSnf4f3n+xz1JPxBx+vwSFn3/JJId4OvMT/zfFA83ROfkxdjhLI2j/Dhsrmr84MS0Jwku/7TaWv0GO7uDUtmgMm5eHIEzeHl+O0bGC9g6xJAd5PwanM3wO7tHMnwKcdlp82z915CwFObmqjvZZW/QIgE1Kgi+Uo9HD8qqJvhiFwVBEBI8J4NOU/A7y8oeUoA64ASBvLrxju8c0OO7QFODOV1ZlhN9mndjGwAvLMychG/NSm/oz1PeG8Wwk9uJFfB/7SbmAsY+8umDE+o6fV+rOaP41PN8iuQ7i68Z0Es3zcU38GxAT5wfzG8D/JhJ8Nw2+EFnb+SZDRCRM0yONRVgnY3CTaljElumWXqOlKMU+9szjYJCo6KuWGDhoNBdHgRo47ywjkQGOeyyx4IqeuBPA+Uok2E0k9spGp4oGZyZPERseX+oLr/EgOChHX8PQOvFkc5ZhLs7NDsU4PpkZR2xRXCN/DhFMJl4wNNvfF2HNtbXsGPs6vbpknw9hboYmwaRB4LSujNUcxxM/znLyT+wRkshfMcFjC+IyMRKvQpTyoQYGgnjVUoxigqfz96h17VyovcsiAr6fP+cqGQBb7ejLmfWE1yp6aXjSE6ZBKdoEYm5S7VAMNMFZSeMFnNmw0pE40jp6Mcd0E6JKwze9il1qgLVhzRJrz8GzIngScRWJOptXpqexCMtcFERjU94YyIEahaxXbh+7bFxm9RcQaBEGJWvRU6lKcgE6XpMxc6EkIVUjr0iIoEWo0oOLdpHJo+6HF6fnnFU1I3GZEiGZnUMxNYMTDBhrJRf66WzWvTBQzl5F1y5GqO9FLDsAxoLp7hqfzo/Lh6dEGE+Q/A929YTwIsAXFY1Ts+lFFQH4Ic7MxAjm02KWjibro32pbrlBRTbmMub+m1wpaqSAf1pZ4/5TDG1J75TyW7DMOXKZ0BFbSOtJcPNiUU4dAXu/N8OdYig++p7nuV5mqeNGgfkndbMuKqlf4PDGStyhCjGMi2q9fiU++i7n/NiaQycMg9MWhwKRjAzA6YdhnGHzc/RgxUraFA/cw971XNf16kbMAmox7RMbJ26mGILzqTYHj44CylDFsRJrEQ+1nxuIwTNCfDiXnVuaEUCB8D0hH1fBM/pYR92oOicMxaQ1RjpBNTQZorESsknjXBK5U46/4EJ2BkOSIfjiAl+ymoB8aoqhUFmYCEdCtxnFAL6AvNmWlwOH47UO5q9ajArKsuLTGxY31ZWeJx4gexPol1qZ6NstOx0BCWL1vgRWxevI2Ve7LjZHDH38hU7zK4p1rIKq04IPHKzWX6KvacmCtUSGHEdFMq/wZPfClEXcBYfjoNcmyRUqllKt78I71k2skyhDS7bnT5ohShdFqEHtfkVLRD8eKCIB1ezvMPZcyb6IGc6wEpd7XDdBqRBsREWSIt529ONuIuiTBNMEsXrOPVAZmi7ejhmSUrvwRtw2zWBEjJ4B70IyGVEyhJHwpmAMWUIDiJAQlXweEsL+4Du28qm/5bhRPSs66ucEZRelFkyAJOgJzVfL9h2UjmYo77pNUrstiJ6gNm99yR/2RwzfcDmmPUCMRqP5G/ZLrQ6+1BNPOA9fqigNj4Mkz2nsmH9vZZjqIqWijtygLij6+E0zlDZJrWR8iAZAj4ToShmu4v1ExJDXGVtTt5EjBJdqJO/iy+c4jqv+IiKhwKifmndc6DaGaSWgPpR6LxluAQsohlKEvhP1xlscYcKoEsM9J/7kCtfjmKEfYQrLIdMh6pQbqlROS3Kg58XjrC9ci3yAE1v3M5HUzxn68SBXk8MptkEzxE7lathCwMVlZ0/2n8YhunfGIoPhgrZp4FPQdMpYQEVmUgFBDjT1cGGIuf6uKd5iZRRDfsrQVY9DDFIMjxy/7x9oRPaIIe377jnTmCF8GXlWkJnJeHef1MMUQ6HUQayXpoO+ASemKuGgXF4PuGQoFE36QmPgQ3NPDA/oLeo0CF2TYYMl6XqQFcZKR9bTl8Zct4axvraiyozevDfspJuSPlUMNyQe38fQVfmKpDCspTXCZsEciy8ciBlyTFUkVbekiLXWSYbo+32DYcjVE5RHuVmG/Lif4JhhC7BAnaLND2yWEGU8NEYyVlmIfvHpHbaxYzIUiv4cF+bUGfFWFQqmQvIuBx2UCYYRVw3SYcCt4xBOQgalt4B7t7BJLbKlkQpGPEPm4Mz1UBV+0SeTg3mIqY5peNfcfkG7UGfxo1BZVGA4AlVjHRlyegARpf9utKXk/rhnTNu4HpqejDqFlgqb7n/Me715pEytCps30vnNXBWK1+T+H2LYdCSBJF9IlydaX+SIbq42vV6vr9wTGrdQDkP1HNe0Qz+Er3qK68hbRS3iuwxp0Eyi0RQ+21dKLEajuE3bpGpERvQTSrxWW34ul13yGYdu5KP/ixPZAZWN5HO468WuzkdT5mHkDyFZGiFCcvVcaFKduzdbGxnYx95H1OpKDXFib+EYJlbFUUKz9WuHqJicGBqooe7B0NgFtaDi3NUTiTiwkH1Mz+xKb2EEa9wcFj9FegbsJ2Z6Rm1dkwYnTkRFUr7asr+tk+nggeKlZ4H4bpDQ87f4MZSZHIAHik0y/H01ueDoXLmMc7TLkNb7RmsDQku8GFgXoAl31ervXrXCE4VkeY4JDy75b3XuqK6FZzAUSjePHzPDazufom7KmSSCETWS1oKYa+G+YReflcwPU3PJn7M8ykSBGGdqai5XwdQ41HedibwZ57/JLsmpvPrbc5Ys2XoYEPlIZoL1c+J2i7pxVr9RCYVUygo/+zczzIR6+S4zEa1ENnptE3auXuJI0MPFl3g94JOu5WQLx9duISsI6jX0zLXZJ62LCgHftBRW9FbbpvUH49C4e2TuNeeJ176TUhRU6P0n697sSGDmZpGxltbWoESHS6xzH7i4udXfgZqw9zJuhSyPYUBh2jQeauQk5xlVGVjmvPlWPBrU+LeMOyfvx2YxDHGNVzOkUhk7aE18Ze9ALREqnZixXnicW0oxVHEpBqILfU0aopy9jW95alw4lC5mLCZsZJ4+xrh5dHPapG6IrVQwxlKX9wAEuUIuHtJabq4oaS53yP8D9MPozLpUFgBl/vntJt6EeHaUdQ+Oy578OH2Jcm2X/fYgYy9/2Thc8IiFw8X58733m6hA5T6jg/Jyd99RI9dI98b7BwUsdp/BNNNql42lFKL5XgwvZq8rwBGdPsYH94fajZGkk1CXihiW4AxZr27anta9QzaFiYyuVQANIabcCmkIJhrZLmGIk5UK3psFHX0rl9inZhVTd4iRarJT58MM8e6KuRm5dQTXnEMTvgG1qEHw2JmJaPnoS4ZykwQE2IrCeponO/cmjDWKqva7UBu9O6WqEGbqKtvK3me0jaKcN4I05mW9cnQVNqc+sWh0RRdWeLKUyvXOSmsAwOy6CUxp+CP1dFVSJ9PqP7t1/eW2FtDKWq20KQbm9Cp9A1Guv+N2BLcEKQK5wrtvLD3GTgrxuRSG4+qcvdGKqaRY+HZocGgQVv2WrBPbU3zTOX3je+teGbkONGM5adT7QB80Gx238ql2ZfYIpuuTczFwAlpjW7/qUejIA7DkIkVoSoKM0JWLKV12sgMYZMdVPQgJAI7ai8nMM6zITFwX7NBhvMfnX0Vn0rEVYSAdf+pgjAPLOtwkG12WegFPdNon1rcoso03AWB8OhZH38keDVLrhyDPS3mY01soxTtWYzFJzofTRZaBDDI1t/n8YRaigwzuu16Yh0SKE+N9kQwd5fm5HADaufBgh+8BHkGmkm9q00L2hD841/SkcIdOfms/3HlmkLw6ccmC5pz1BfocwoJeRy0SdMqaDOBY67wJzTvNrN5QpxBW7+hPAXS4pzQ4y3NJqfplhm3qovWD/jsDQop1bVLZc3bySOjy+nyc0pVnL64e+jTldrzPpPeN7CIt6eAmcFSB7iPzE+i8a4PD5t9JAnbHcgz3qj8ZKhcLbXAYmx5yWqtuN9t/5U/wJOGHJyi8+sTYErU5WbA3gffcQ0MXfv0F7OSKfJDactJbnA9Qw3YjlvgT/xUCVAhWzNzbxka7z07qTUHwwsNEhXpYbr97xINnz0NwcV9PDp//+96Yb1qr1mb0vN6n7ryLAfuQhwfnIPzaH5PMwsvHQ0zlvw/aJhNN3i7TW+9+/z8+U19+jTPJ7Rsf3Soz9oUCgu7rx6axftnut7O36aD1tIguHTBgYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYXEG/wBMtYXfmH9cOAAAAABJRU5ErkJggg==" class="card-img-top" alt="...">
+  
+    <h3>24/7 Support</h3> 
+    <p class="card-text">Dedicated customer service
+</p>
+</div>
+    </section>
+
+    <!-- Products Section -->
+    <div class="container">
+        <h1 class="heading">Featured Products</h1>
+        <p class="subheading">Discover our most popular items</p>
+        
+        <!-- Grid Wrapper -->
+        <div class="products-grid">
+            
+            <!-- Product 1 -->
+            <div class="product-card">
+                <div class="img-placeholder" style="background:#ffc107; background-image: url(https://images.unsplash.com/photo-1505740420928-5e560c06d30e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=270&q=80);"><button style="background:#dc3545; color:white;border: none; padding:5px 10px;  margin-bottom: 130px; margin-left: 185px; cursor:pointer;border-radius: 15px; ">sale</button></div>
+                <h3>Premium Headphones</h3>
+                <div>★★★★☆ (4.5)</div>
+                <div class="price-section">
+                    <span style="color:#007bff; font-weight:bold;">$99.99</span>
+                    <span style="text-decoration:line-through; color:#aaa;">$149.99</span>
+                </div>
+                <button class="btn-cart">Add to Cart</button>
+            </div>
+
+            <!-- Product 2 -->
+            <div class="product-card">
+                <div class="img-placeholder" style="background:#e9ecef; background-image: url(https://images.unsplash.com/photo-1523275335684-37898b6baf30?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=270&q=80);"><button style="background:#07773f; color:white;border: none; padding:5px 10px;  margin-bottom: 120px; margin-right: 180px; cursor:pointer;border-radius: 15px; ">New</button></div>
+                <h3>Smart Watch</h3>
+                <div>★★★★☆ (4.0)</div>
+                <div class="price-section">
+                    <span style="color:#007bff; font-weight:bold;">$199.99</span>
+                </div>
+                <button class="btn-cart">Add to Cart</button>
+            </div>
+
+            <!-- Product 3 -->
+            <div class="product-card">
+                <div class="img-placeholder" style="background:#dc3545; color:white; background-image: url(https://images.unsplash.com/photo-1542291026-7eec264c27ff?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=270&q=80);"></div>
+                <h3>Running Shoes</h3>
+                <div>★★★★★ (5.0)</div>
+                <div class="price-section">
+                    <span style="color:#007bff; font-weight:bold;">$79.99</span>
+                    <span style="text-decoration:line-through; color:#aaa;">$129.99</span>
+                </div>
+                <button class="btn-cart">Add to Cart</button>
+            </div>
+
+            <!-- Product 4 -->
+            <div class="product-card">
+                <div class="img-placeholder" style="background:#f8d7da; background-image: url(https://images.unsplash.com/photo-1585386959984-a4155224a1ad?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=270&q=80);"><button style="background:#dc3545; color:white;border: none; padding:5px 10px;  margin-bottom: 120px; margin-left: 180px; cursor:pointer;border-radius: 15px;">-30%</button></div>
+                <h3>Leather Bag</h3>
+                <div>★★★★☆ (4.0)</div>
+                <div class="price-section">
+                    <span style="color:#007bff; font-weight:bold;">$69.99</span>
+                    <span style="text-decoration:line-through; color:#aaa;">$99.99</span>
+                </div>
+                <button class="btn-cart">Add to Cart</button>
+            </div>
+
+        </div>
+        <button class="btn-view-all" style="color: white; background-color:#4f46e5; border: none; padding: 10px 20px; cursor: pointer; border-radius: 5px;     margin: 20px 0;     margin-left: 25px; ">View All Products</button>
+    </div>
+    <main class="category-section">
+        <h2 class="section-title">Shop by Category</h2>
+        <p class="section-subtitle">Find exactly what you're looking for</p>
+
+        <!-- Grid Container -->
+        <div class="grid-row">
+            
+            <!-- Category 1 -->
+            <div class="category-card">
+                <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=300&q=80" alt="Fashion">
+                <div class="overlay">
+                    <h3>Fashion</h3>
+                    <p>50+ items</p>
+                    <button class="shop-btn">Shop Now</button>
+                </div>
+            </div>
+
+            <!-- Category 2 -->
+            <div class="category-card">
+                <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=300&q=80" alt="Electronics">
+                <div class="overlay">
+                    <h3>Electronics</h3>
+                    <p>30+ items</p>
+                    <button class="shop-btn">Shop Now</button>
+                </div>
+            </div>
+
+            <!-- Category 3 -->
+            <div class="category-card">
+                <img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=300&q=80" alt="Home & Living">
+                <div class="overlay">
+                    <h3>Home & Living</h3>
+                    <p>40+ items</p>
+                    <button class="shop-btn">Shop Now</button>
+                </div>
+            </div>
+
+            <!-- Category 4 -->
+            <div class="category-card">
+                <img src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=300&q=80" alt="Sports">
+                <div class="overlay">
+                    <h3>Sports</h3>
+                    <p>25+ items</p>
+                    <button class="shop-btn">Shop Now</button>
+                </div>
+            </div>
+
+        </div>
+    </main>
+    <div>
+
+    </div>
+    <section class="sale-banner">
+        <div class="sale-title">Special Summer Sale!</div>
+        <div class="sale-sub">Get up to 50% off on selected items</div>
+
+        <!-- Strict 1 Row Timer Elements -->
+        <div class="timer-row">
+            <div class="timer-box">
+                <span id="days" class="timer-num">14</span>
+                <span class="timer-lbl">Days</span>
+            </div>
+            <div class="timer-box">
+                <span id="hours" class="timer-num">23</span>
+                <span class="timer-lbl">Hours</span>
+            </div>
+            <div class="timer-box">
+                <span id="minutes" class="timer-num">55</span>
+                <span class="timer-lbl">Minutes</span>
+            </div>
+            <div class="timer-box">
+                <span id="seconds" class="timer-num">55</span>
+                <span class="timer-lbl">Seconds</span>
+            </div>
+        </div>
+
+        <button class="sale-btn">Shop the Sale</button>
+    </section>
+ <!-- Synchronized Live Timer Engine -->
+    <script>
+        // 1. Current Time se exact Target Time define karna (14d 23h 55m 55s)
+        const targetDuration = (14 * 24 * 60 * 60 * 1000) + (23 * 60 * 60 * 1000) + (55 * 60 * 1000) + (55 * 1000);
+        const targetTime = new Date().getTime() + targetDuration;
+
+        function runTimer() {
+            const now = new Date().getTime();
+            const diff = targetTime - now;
+            
+            if (diff <= 0) {
+                document.getElementById("days").textContent = "00";
+                document.getElementById("hours").textContent = "00";
+                document.getElementById("minutes").textContent = "00";
+                document.getElementById("seconds").textContent = "00";
+                clearInterval(timerInterval);
+                return;
+            }
+
+            const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const s = Math.floor((diff % (1000 * 60)) / 1000);
+
+            document.getElementById("days").textContent = String(d).padStart(2, '0');
+            document.getElementById("hours").textContent = String(h).padStart(2, '0');
+            document.getElementById("minutes").textContent = String(m).padStart(2, '0');
+            document.getElementById("seconds").textContent = String(s).padStart(2, '0');
+        }
+        
+        // Loop execution 1s trigger interval
+        const timerInterval = setInterval(runTimer, 1000);
+        runTimer();
+    </script>
+    <!-- 1. What Our Customers Say Section -->
+    <main class="section-container">
+        <h2 class="main-title">What Our Customers Say</h2>
+        <p class="sub-title">Real reviews from real customers</p>
+
+        <!-- Strict 3 Columns Viewport Row -->
+        <div class="columns-row">
+            
+            <!-- Card 1 -->
+            <div class="review-card">
+                <div class="profile-header">
+                    <div class="img-wrapper">
+                        <img src="https://randomuser.me/api/portraits/women/1.jpg" alt="Sarah Johnson" class="profile-img">
+                    </div>
+                    <div class="profile-info">
+                        <h3>Sarah Johnson</h3>
+                        <div class="stars">★★★★★</div>
+                    </div>
+                </div>
+                <p class="review-text">"Amazing quality products and fast shipping! Will definitely shop again."</p>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="review-card">
+                <div class="profile-header">
+                    <div class="img-wrapper">
+                        <img src="https://randomuser.me/api/portraits/men/1.jpg" alt="Michael Chen" class="profile-img">
+                    </div>
+                    <div class="profile-info">
+                        <h3>Michael Chen</h3>
+                        <div class="stars">★★★★☆</div>
+                    </div>
+                </div>
+                <p class="review-text">"Great customer service and the products exceeded my expectations."</p>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="review-card">
+                <div class="profile-header">
+                    <div class="img-wrapper">
+                        <img src="https://randomuser.me/api/portraits/women/2.jpg" alt="Emily Davis" class="profile-img">
+                    </div>
+                    <div class="profile-info">
+                        <h3>Emily Davis</h3>
+                        <div class="stars">★★★★☆</div>
+                    </div>
+                </div>
+                <p class="review-text">"Love the variety of products and the easy return policy. Highly recommended!"</p>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- 2. Subscribe to Our Newsletter Section -->
+    <section class="newsletter-section">
+        <h2 class="main-title">Subscribe to Our Newsletter</h2>
+        <p class="sub-title">Get the latest updates on new products and upcoming sales</p>
+
+        <!-- Newsletter Interactive Input Form -->
+        <form class="form-container" onsubmit="event.preventDefault(); alert('Subscribed successfully!');">
+            <input type="email" placeholder="Enter your email address" class="email-input" required>
+            <button type="submit" class="subscribe-btn">Subscribe</button>
+        </form>
+    </section>
+    <!-- Main Footer Container -->
+    <footer class="footer-section">
+        <div class="footer-container">
+            
+            <!-- Column 1: Brand Info & Real External Redirects -->
+            <div class="footer-col">
+                <div class="brand-logo">
+                    <span>⬢</span> ShopEase
+                </div>
+                <p class="brand-desc">
+                    Your one-stop shop for all your needs. Quality products, amazing prices.
+                </p>
+                <div class="social-links">
+                    <!-- target="_blank" use kiya hai taaki naye tab me facebook/social links open hon -->
+                    <a href="https://facebook.com" target="_blank" class="social-icon">f</a>
+                    <a href="https://twitter.com" target="_blank" class="social-icon">t</a>
+                    <a href="https://instagram.com" target="_blank" class="social-icon">i</a>
+                    <a href="https://linkedin.com" target="_blank" class="social-icon">in</a>
+                </div>
+            </div>
+
+            <!-- Column 2: Quick Links (With Text Slide Hover Transitions) -->
+            <div class="footer-col">
+                <div class="col-title">Quick Links</div>
+                <ul class="links-list">
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Contact</a></li>
+                    <li><a href="#">FAQs</a></li>
+                    <li><a href="#">Shipping Info</a></li>
+                </ul>
+            </div>
+
+            <!-- Column 3: Customer Service (With Text Slide Hover Transitions) -->
+            <div class="footer-col">
+                <div class="col-title">Customer Service</div>
+                <ul class="links-list">
+                    <li><a href="#">My Account</a></li>
+                    <li><a href="#">Order Tracking</a></li>
+                    <li><a href="#">Wishlist</a></li>
+                    <li><a href="#">Returns</a></li>
+                </ul>
+            </div>
+
+            <!-- Column 4: Contact Info -->
+            <div class="footer-col">
+                <div class="col-title">Contact Info</div>
+                
+                <div class="contact-item">
+                    <span class="contact-icon">📍</span>
+                    <span>123 Commerce St, New York, NY 10001</span>
+                </div>
+                
+                <div class="contact-item">
+                    <span class="contact-icon">📞</span>
+                    <span>+1 (555) 123-4567</span>
+                </div>
+                
+                <div class="contact-item">
+                    <span class="contact-icon">✉</span>
+                    <span>info@shopease.com</span>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Copyright Line Element -->
+        <div class="footer-bottom">
+            &copy; 2024 ShopEase. All rights reserved.
+        </div>
+    </footer>
+
+
+</body>
+</html>
